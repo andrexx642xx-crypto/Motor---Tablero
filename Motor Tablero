@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Proyecto Motor Universal | Serie - Paralelo | Diagrama Unifilar</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: #f0f4f8;
+      color: #1e2a3e;
+      padding: 2rem 1rem;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 2rem;
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.15);
+      overflow: hidden;
+      padding: 2rem 2rem 2.5rem;
+      transition: all 0.2s;
+    }
+
+    /* Encabezado principal */
+    .header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+      border-bottom: 3px solid #2c7da0;
+      padding-bottom: 1rem;
+    }
+
+    .header h1 {
+      font-size: 1.9rem;
+      background: linear-gradient(135deg, #1f5e7e, #2c9c6e);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.3px;
+    }
+
+    .header p {
+      color: #2c3e50;
+      font-weight: 500;
+      margin-top: 0.5rem;
+    }
+
+    /* sección QR + info rápida */
+    .qr-section {
+      background: #eef2fa;
+      border-radius: 1.5rem;
+      padding: 1.2rem 1.8rem;
+      margin-bottom: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      border: 1px solid #cbdbe6;
+    }
+
+    .qr-box {
+      text-align: center;
+      background: white;
+      padding: 0.8rem;
+      border-radius: 1.2rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      min-width: 140px;
+    }
+
+    .qr-box canvas {
+      width: 110px;
+      height: 110px;
+      display: block;
+      margin: 0 auto;
+      border-radius: 12px;
+    }
+
+    .qr-box p {
+      font-weight: 600;
+      margin-top: 0.5rem;
+      font-size: 0.85rem;
+      color: #1e4663;
+    }
+
+    .info-proyecto {
+      flex: 1;
+    }
+
+    .info-proyecto h3 {
+      font-size: 1.3rem;
+      color: #0f4c5f;
+    }
+
+    .info-proyecto ul {
+      margin-top: 0.5rem;
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+    }
+
+    .info-proyecto li {
+      background: #ffffffcc;
+      backdrop-filter: blur(2px);
+      padding: 0.3rem 0.8rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #155a7e;
+      border: 1px solid #bfd7ea;
+    }
+
+    /* tarjetas generales */
+    .card {
+      background: #ffffff;
+      border-radius: 1.5rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+      margin-bottom: 2.2rem;
+      border: 1px solid #e2edf2;
+      overflow: hidden;
+      transition: 0.1s;
+    }
+
+    .card-header {
+      background: #f8fafc;
+      padding: 1rem 1.5rem;
+      border-bottom: 2px solid #cbdde9;
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: #1f5e7e;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .card-header i {
+      font-size: 1.6rem;
+    }
+
+    .card-body {
+      padding: 1.5rem;
+    }
+
+    /* Galería de imágenes (serie/paralelo / unifilar) */
+    .img-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .img-card {
+      flex: 1;
+      min-width: 240px;
+      background: #fefefe;
+      border-radius: 1.2rem;
+      border: 1px solid #e0edf2;
+      overflow: hidden;
+      text-align: center;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.03);
+      transition: transform 0.2s;
+    }
+
+    .img-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .img-placeholder {
+      background: #eef3fc;
+      height: 210px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #3f7e9c;
+      font-size: 0.9rem;
+      flex-direction: column;
+      gap: 10px;
+      border-bottom: 1px solid #cde1ec;
+    }
+
+    .img-placeholder svg {
+      width: 70px;
+      opacity: 0.6;
+    }
+
+    .img-card p {
+      padding: 0.8rem;
+      font-weight: 600;
+      background: #ffffff;
+      color: #1c5a7a;
+      border-top: 1px solid #ecf3f8;
+    }
+
+    .img-card small {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: normal;
+      color: #2c7a47;
+      margin-top: 4px;
+    }
+
+    /* Tabla velocidad vs voltaje */
+    .table-wrapper {
+      overflow-x: auto;
+      border-radius: 1rem;
+      border: 1px solid #dce5ec;
+    }
+
+    .velocidad-tabla {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    .velocidad-tabla th {
+      background: #2c7da0;
+      color: white;
+      padding: 12px 10px;
+      font-weight: 600;
+    }
+
+    .velocidad-tabla td {
+      padding: 10px 8px;
+      border-bottom: 1px solid #dee7ef;
+      background-color: #fff;
+    }
+
+    .velocidad-tabla tr:last-child td {
+      border-bottom: none;
+    }
+
+    .velocidad-tabla tr:hover td {
+      background: #f1f9fe;
+    }
+
+    .badge-voltage {
+      background: #d4e6f1;
+      font-weight: 600;
+      border-radius: 20px;
+      padding: 2px 10px;
+      display: inline-block;
+    }
+
+    .footer-nota {
+      margin-top: 2rem;
+      text-align: center;
+      font-size: 0.75rem;
+      color: #5f7f96;
+      border-top: 1px dashed #c1d9e8;
+      padding-top: 1.5rem;
+    }
+
+    .btn-subir {
+      display: inline-block;
+      background: #eef2fc;
+      padding: 0.4rem 1rem;
+      border-radius: 30px;
+      font-size: 0.7rem;
+    }
+
+    @media (max-width: 780px) {
+      .container {
+        padding: 1rem;
+      }
+      .card-header {
+        font-size: 1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>⚡ Motor Universal · Conexión Serie / Paralelo ⚙️</h1>
+    <p>Fuente → Motor Universal (Selector Serie/Paralelo) → Faja → Motor CD → Focos</p>
+  </div>
+
+  <!-- SECCIÓN QR + INFO RÁPIDA -->
+  <div class="qr-section">
+    <div class="qr-box" id="qrCodeContainer">
+      <!-- Aquí se generará el QR con JS -->
+      <canvas id="qrCanvas" width="110" height="110"></canvas>
+      <p>📲 Escanea el QR</p>
+      <small style="font-size: 11px;">Acceso directo a la info</small>
+    </div>
+    <div class="info-proyecto">
+      <h3>📌 Contenido solicitado por el profesor</h3>
+      <ul>
+        <li>🔹 Leyenda conexión Serie</li>
+        <li>🔹 Leyenda conexión Paralelo</li>
+        <li>🔹 Diagrama Unifilar Eléctrico</li>
+        <li>🔹 Tabla: Velocidad vs Voltaje</li>
+        <li>🔹 QR de acceso inmediato</li>
+      </ul>
+      <p style="margin-top: 0.7rem; font-size:0.85rem;">✅ <strong>Estructura básica</strong> – sustituye imágenes placeholder por tus diagramas reales</p>
+    </div>
+  </div>
+
+  <!-- 1. SECCIÓN IMÁGENES: SERIE Y PARALELO + LEYENDA -->
+  <div class="card">
+    <div class="card-header">
+      <span>🔌</span> Conexiones Motor Universal: Serie / Paralelo
+    </div>
+    <div class="card-body">
+      <div class="img-grid">
+        <!-- Imagen Conexión Serie -->
+        <div class="img-card">
+          <div class="img-placeholder" id="serieImgContainer">
+            <!-- SVG placeholder representando esquema serie -->
+            <svg width="90" height="90" viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="8" y="30" width="18" height="18" fill="#F9D56E" stroke="#E07C3C" stroke-width="1.5" />
+              <circle cx="17" cy="39" r="4" fill="#F4A261" />
+              <line x1="26" y1="39" x2="36" y2="39" stroke="#2C3E50" stroke-width="2" />
+              <rect x="36" y="30" width="18" height="18" fill="#F9D56E" stroke="#E07C3C" stroke-width="1.5" />
+              <circle cx="45" cy="39" r="4" fill="#F4A261" />
+              <line x1="54" y1="39" x2="64" y2="39" stroke="#2C3E50" stroke-width="2" />
+              <rect x="64" y="30" width="18" height="18" fill="#F9D56E" stroke="#E07C3C" stroke-width="1.5" />
+              <text x="12" y="70" fill="#5D3A1A" font-size="8">+</text>
+              <text x="78" y="70" fill="#5D3A1A" font-size="8">-</text>
+              <text x="38" y="70" fill="#1F5E7E" font-size="7">SERIE</text>
+            </svg>
+            <span>📸 [Aquí tu imagen real]</span>
+            <small>Leyenda: Conexión en SERIE - Corriente igual, voltaje dividido</small>
+          </div>
+          <p>⚡ Motor en SERIE <br><small>Esquema + leyenda (reemplazar luego)</small></p>
+        </div>
+        <!-- Imagen Conexión Paralelo -->
+        <div class="img-card">
+          <div class="img-placeholder" id="paraleloImgContainer">
+            <svg width="90" height="90" viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="8" y="20" width="18" height="18" fill="#A9D6E5" stroke="#2C7DA0" stroke-width="1.5" />
+              <circle cx="17" cy="29" r="4" fill="#61A5C2" />
+              <rect x="8" y="46" width="18" height="18" fill="#A9D6E5" stroke="#2C7DA0" stroke-width="1.5" />
+              <circle cx="17" cy="55" r="4" fill="#61A5C2" />
+              <line x1="26" y1="29" x2="36" y2="29" stroke="#2C3E50" stroke-width="2" />
+              <line x1="26" y1="55" x2="36" y2="55" stroke="#2C3E50" stroke-width="2" />
+              <line x1="36" y1="29" x2="36" y2="55" stroke="#2C3E50" stroke-width="2" stroke-dasharray="3" />
+              <text x="12" y="78" fill="#5D3A1A" font-size="8">V+</text>
+              <text x="70" y="78" fill="#5D3A1A" font-size="8">V-</text>
+              <text x="38" y="70" fill="#1F5E7E" font-size="7">PARALELO</text>
+            </svg>
+            <span>📸 [Aquí tu imagen real]</span>
+            <small>Leyenda: Conexión en PARALELO - Voltaje igual, corrientes suman</small>
+          </div>
+          <p>🔄 Motor en PARALELO <br><small>Esquema + leyenda (reemplazar luego)</small></p>
+        </div>
+      </div>
+      <p style="margin-top: 1rem; font-size:0.8rem; background:#eef2fa; padding: 0.4rem; border-radius: 20px; text-align:center;">📌 <strong>Nota:</strong> Las imágenes mostradas son ilustrativas. Sustituir por tus diagramas de conexión real y leyendas especificadas.</p>
+    </div>
+  </div>
+
+  <!-- 2. DIAGRAMA UNIFILAR ELÉCTRICO -->
+  <div class="card">
+    <div class="card-header">
+      <span>📐</span> Diagrama Unifilar Eléctrico
+    </div>
+    <div class="card-body">
+      <div class="img-grid" style="justify-content: center;">
+        <div class="img-card" style="max-width: 550px; width:100%;">
+          <div class="img-placeholder" id="unifilarImgContainer" style="min-height: 230px;">
+            <!-- Placeholder representación unifilar básica con texto -->
+            <svg width="95%" height="160" viewBox="0 0 500 130" preserveAspectRatio="xMidYMid meet" style="max-width:100%;">
+              <rect x="10" y="50" width="40" height="30" fill="#D9EAD3" stroke="#38761D" stroke-width="1.5" />
+              <text x="15" y="70" font-size="8">Fuente</text>
+              <text x="15" y="82" font-size="7">AC/DC</text>
+              <line x1="50" y1="65" x2="95" y2="65" stroke="#B45F06" stroke-width="2.5" />
+              <rect x="95" y="48" width="55" height="34" fill="#CFE2F0" stroke="#0B5394" stroke-width="1.5" />
+              <text x="102" y="67" font-size="7">Selector</text>
+              <text x="105" y="79" font-size="6">Serie/Paralelo</text>
+              <line x1="150" y1="65" x2="195" y2="65" stroke="#B45F06" stroke-width="2.5" />
+              <circle cx="172" cy="65" r="6" fill="#FFE599" stroke="#BF9000" stroke-width="1" />
+              <rect x="195" y="48" width="50" height="34" fill="#FCE5CD" stroke="#A64B2A" stroke-width="1.5" />
+              <text x="205" y="62" font-size="7">Motor</text>
+              <text x="203" y="74" font-size="7">Universal</text>
+              <line x1="245" y1="65" x2="285" y2="65" stroke="#B45F06" stroke-width="2.5" stroke-dasharray="4 2" />
+              <text x="265" y="58" font-size="6">Faja</text>
+              <rect x="285" y="48" width="50" height="34" fill="#D5E8D4" stroke="#6AA84F" stroke-width="1.5" />
+              <text x="295" y="62" font-size="7">Motor</text>
+              <text x="295" y="74" font-size="7">CD</text>
+              <line x1="335" y1="65" x2="370" y2="65" stroke="#B45F06" stroke-width="2.5" />
+              <rect x="370" y="48" width="45" height="34" fill="#FFF2CC" stroke="#D6B656" stroke-width="1.5" />
+              <text x="378" y="63" font-size="7">Focos</text>
+              <text x="383" y="75" font-size="6">(Carga)</text>
+              <text x="20" y="115" fill="#666666" font-size="8">Línea unifilar: Representación simplificada - Fases / neutro implícitos</text>
+            </svg>
+            <span style="margin-top: 8px;">📂 [Espacio para tu diagrama unifilar real]</span>
+            <small>Diagrama eléctrico con fuentes, selector serie/paralelo, motor universal, transmisión por faja, motor CD y focos.</small>
+          </div>
+          <p>📄 Diagrama Unifilar (Reemplazar imagen por tu versión final)<br><small>Incluye trayectoria de potencia y componentes clave</small></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. TABLA DE VELOCIDAD vs VOLTAJE (motor universal) -->
+  <div class="card">
+    <div class="card-header">
+      <span>📊</span> Tabla de Velocidad vs Voltaje (Motor Universal)
+    </div>
+    <div class="card-body">
+      <div class="table-wrapper">
+        <table class="velocidad-tabla">
+          <thead>
+            <tr><th>Voltaje (V) ⚡</th><th>Velocidad (RPM) 🔄</th><th>Observaciones / Configuración</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>24 V</td><td>1850 RPM</td><td>Valor bajo – funcionamiento en Serie</td></tr>
+            <tr><td>48 V</td><td>3420 RPM</td><td>Modo Serie (par de arranque medio)</td></tr>
+            <tr><td>60 V</td><td>4300 RPM</td><td>Región nominal (depende del devanado)</td></tr>
+            <tr><td>90 V</td><td>6150 RPM</td><td>Conexión Paralelo – mayor velocidad</td></tr>
+            <tr><td>110 V</td><td>7850 RPM</td><td>Alto rendimiento (cuidado térmico)</td></tr>
+            <tr><td>130 V</td><td>9100 RPM</td><td>Límite recomendado – pruebas controladas</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top: 1rem; font-size: 0.75rem; background:#f0f7fc; padding: 0.5rem; border-radius: 16px;">
+        📌 *Los valores RPM son representativos para un motor universal típico de laboratorio. Ajusta según tus mediciones reales. La conmutación Serie/Paralelo modifica la curva torque-velocidad.
+      </p>
+    </div>
+  </div>
+
+  <!-- Información adicional sobre faja y motor CD -->
+  <div class="card">
+    <div class="card-header">
+      <span>⚙️</span> Esquema general del proyecto: Fuente → Motor Universal → Faja → Motor CD → Focos
+    </div>
+    <div class="card-body" style="background: #F9FDFF;">
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center;">
+        <div><span style="background:#2c7da0; color:white; border-radius: 30px; padding: 4px 12px;">🔌 Fuente variable</span> ➜ <span style="background:#e6b42230; border-radius: 30px; padding: 4px 12px;">⚙️ Selector Serie/Paralelo</span> ➜ <span style="background:#b0c4de; border-radius: 30px; padding: 4px 12px;">🌀 Motor Universal</span> ➜ <span style="background:#cce6d4;">🔁 Faja mecánica</span> ➜ <span style="background:#fbc4ab;">🔋 Motor CD</span> ➜ <span style="background:#fdebb3;">💡 Focos</span></div>
+        <div><small>✅ Conversión de energía eléctrica a mecánica y nuevamente a luminosa</small></div>
+      </div>
+      <hr style="margin: 1rem 0; border-color:#cce0ed;">
+      <div style="font-size:0.85rem;">
+        <p><strong>💡 Notas técnicas:</strong> El motor universal puede operar en serie (mayor torque, menor velocidad a plena carga) o en paralelo (mejor regulación de velocidad). La faja transmite movimiento al motor CD que actúa como generador/dínamo alimentando los focos. Incluir en tus imágenes finales las leyendas de conexión solicitadas por el profesor.</p>
+        <p>🔜 <strong>Próximos pasos:</strong> Sustituye los placeholders SVG por tus imágenes reales (conexión en serie, paralelo, diagrama unifilar). Ajusta los valores de la tabla según tus mediciones experimentales de velocidad vs voltaje.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer-nota">
+    <span>📱 Escanea el código QR para acceder a esta página de información técnica del proyecto | ⚡ Proyecto Integrador - Motor Universal + Variación de velocidad + Focos</span><br>
+    <span class="btn-subir">🔁 Actualiza imágenes en los recuadros — listo para reemplazar contenido</span>
+  </div>
+</div>
+
+<script>
+  // Generar código QR con la URL actual (dinámico) para que escaneando acceda a esta misma página
+  // Si deseas una URL personalizada se puede modificar, pero así el QR lleva a la información del proyecto.
+
+  function generarQR() {
+    const urlActual = window.location.href;
+    // Si la página se abre localmente (file://) o sin dominio, usamos un mensaje alternativo para evitar error
+    // Pero generamos un QR que indique "ver página" en entorno local, si está alojada en servidor tendrá mejor comportamiento
+    let qrText = urlActual;
+    if (urlActual.startsWith('file://')) {
+      qrText = "URL del proyecto: (sitio web pendiente de publicar) - Contactar al estudiante para diagramas completos";
+    }
+    // Si el texto es demasiado largo no afecta demasiado, pero usamos librería para dibujar QR manualmente?
+    // Por simplicidad vamos a inyectar una librería rápida para dibujar QR con texto.
+    // Como no tenemos dependencias externas, implementamos QR code manual? no es trivial.
+    // Voy a usar un script liviano de la CDN "qrcode-generator" min? lo mejor es usar un CDN simple.
+    // Pero para no depender de internet completamente, genero un QR a través de API de Google Charts? ya no es confiable.
+    // Integramos librería tiny qr desde CDN de manera segura.
+    // Crearemos un script on the fly para generar QR con biblioteca.
+    const script = document.createElement('script');
+    script.src = "https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js";
+    script.onload = function() {
+      const container = document.getElementById("qrCodeContainer");
+      // Limpiar canvas anterior
+      const oldCanvas = document.getElementById("qrCanvas");
+      if (oldCanvas) oldCanvas.remove();
+      // Crear nuevo div para QRCode.js
+      const newDiv = document.createElement("div");
+      newDiv.id = "qrcodeTemp";
+      container.insertBefore(newDiv, container.firstChild);
+      new QRCode(newDiv, {
+        text: qrText,
+        width: 110,
+        height: 110,
+        colorDark: "#1f3e53",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.M
+      });
+      const imgQR = newDiv.querySelector("img");
+      if(imgQR) imgQR.style.borderRadius = "12px";
+      // Ocultar canvas anterior
+      const canvasPrev = document.getElementById("qrCanvas");
+      if(canvasPrev) canvasPrev.style.display = "none";
+    };
+    script.onerror = function() {
+      // Fallback manual: mostrar mensaje en canvas
+      const canvas = document.getElementById("qrCanvas");
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, 110, 110);
+      ctx.fillStyle = "#2C3E50";
+      ctx.font = "bold 9px monospace";
+      ctx.fillText("QR: URL", 20, 50);
+      ctx.fillText("del proyecto", 20, 70);
+      ctx.font = "7px monospace";
+      ctx.fillText("usa hosting real", 20, 90);
+    };
+    document.head.appendChild(script);
+  }
+  generarQR();
+  // Nota: las imágenes SVG placeholder pueden ser reemplazadas fácilmente por etiquetas <img> con src de las imágenes reales.
+  // Instrucciones para el estudiante: reemplazar el contenido de .img-placeholder añadiendo <img src="tu_imagen_serie.jpg"> y eliminar SVG
+  // También incluir las leyendas correspondientes dentro de cada tarjeta.
+</script>
+</body>
+</html>
